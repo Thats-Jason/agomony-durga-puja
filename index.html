@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agomony Pvt. Ltd. - শারদীয় দুর্গোৎসব</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Agomony</h2>
+                <span class="nav-subtitle">শারদীয় দুর্গোৎসব</span>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Search pandals..." class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+            
+            <div class="nav-actions">
+                <div id="authButtons" class="auth-buttons">
+                    <button class="btn btn--outline btn--sm" onclick="showAuthModal('login')">Login</button>
+                    <button class="btn btn--primary btn--sm" onclick="showAuthModal('signup')">Sign Up</button>
+                </div>
+                <div id="userMenu" class="user-menu hidden">
+                    <img id="userAvatar" class="user-avatar" alt="Profile">
+                    <div class="user-dropdown">
+                        <span id="userName"></span>
+                        <div class="user-role-badge" id="userRole"></div>
+                        <button onclick="navigateTo('profile')" class="dropdown-item">Profile</button>
+                        <button id="uploadBtn" onclick="navigateTo('upload')" class="dropdown-item hidden">Upload</button>
+                        <button id="adminBtn" onclick="navigateTo('admin')" class="dropdown-item hidden">Admin Panel</button>
+                        <button onclick="logout()" class="dropdown-item">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main App Container -->
+    <main id="app">
+        <!-- Landing Page -->
+        <section id="landing" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-slideshow">
+                    <div class="slide active">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1753892843/pplx_project_search_images/9b5488f48250428c80fc1f9f4fb63eb2b5d0fc4b.jpg" alt="Durga Puja 2024">
+                        <div class="slide-content">
+                            <h1>শারদীয় দুর্গোৎসব ২০২৪</h1>
+                            <p>Kolkata's Grand Durga Puja Celebrations</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1752850588/pplx_project_search_images/b4219ad7a91f7a4aaba7c5545f409be90d40219a.jpg" alt="Traditional Heritage">
+                        <div class="slide-content">
+                            <h1>ঐতিহ্যের মেলা</h1>
+                            <p>Traditional Heritage Pandals</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1750747634/pplx_project_search_images/0c419b3e37e00e8a2d150277f12b763fc3dad628.jpg" alt="Artistic Excellence">
+                        <div class="slide-content">
+                            <h1>শিল্পের উৎসব</h1>
+                            <p>Artistic Excellence in Every Pandal</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-nav">
+                    <button class="hero-nav-btn" onclick="prevSlide()">‹</button>
+                    <button class="hero-nav-btn" onclick="nextSlide()">›</button>
+                </div>
+            </div>
+
+            <!-- Filter Tags -->
+            <div class="filter-section">
+                <div class="container">
+                    <h3>Filter by Tags</h3>
+                    <div class="filter-tags">
+                        <button class="tag-btn active" data-tag="all">All</button>
+                        <button class="tag-btn" data-tag="traditional">Traditional</button>
+                        <button class="tag-btn" data-tag="modern">Modern</button>
+                        <button class="tag-btn" data-tag="eco-friendly">Eco-Friendly</button>
+                        <button class="tag-btn" data-tag="heritage">Heritage</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Committees -->
+            <section class="featured-section">
+                <div class="container">
+                    <h2 class="section-title">Featured Committees</h2>
+                    <div class="committees-grid" id="featuredCommittees">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Most Liked -->
+            <section class="most-liked-section">
+                <div class="container">
+                    <h2 class="section-title">Most Liked Pandals</h2>
+                    <div class="committees-grid" id="mostLikedCommittees">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Committee Gallery Page -->
+        <section id="committee" class="page">
+            <div class="committee-header">
+                <div class="container">
+                    <button class="btn btn--outline btn--sm" onclick="history.back()">← Back</button>
+                    <div class="committee-info">
+                        <h1 id="committeeTitle"></h1>
+                        <div class="committee-meta">
+                            <span id="committeeLocation"></span>
+                            <span id="committeeYear"></span>
+                            <div class="committee-tags" id="committeeTags"></div>
+                        </div>
+                        <p id="committeeDescription"></p>
+                        <div class="committee-actions">
+                            <button class="like-btn" id="likeBtn" onclick="toggleLike()">
+                                <span class="heart">♡</span>
+                                <span id="likeCount">0</span> Likes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-section">
+                <div class="container">
+                    <div class="gallery-tabs">
+                        <button class="tab-btn active" data-category="all">All Images</button>
+                        <button class="tab-btn" data-category="exterior">Exterior</button>
+                        <button class="tab-btn" data-category="interior">Interior</button>
+                        <button class="tab-btn" data-category="idols">Idols</button>
+                    </div>
+                    <div class="gallery-grid" id="galleryGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile" class="page">
+            <div class="container">
+                <div class="profile-header">
+                    <img id="profileAvatar" class="profile-avatar" alt="Profile">
+                    <div class="profile-info">
+                        <h1 id="profileName"></h1>
+                        <p id="profileEmail"></p>
+                        <div class="profile-role" id="profileRole"></div>
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <h2>Liked Committees</h2>
+                    <div class="liked-committees" id="likedCommittees">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Dashboard -->
+        <section id="upload" class="page">
+            <div class="container">
+                <h1>Upload Media</h1>
+                <div class="upload-form">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-control" id="uploadCategory">
+                            <option value="exterior">Exterior</option>
+                            <option value="interior">Interior</option>
+                            <option value="idols">Idols</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Upload Images</label>
+                        <div class="upload-dropzone" id="uploadDropzone">
+                            <p>Drag & drop images here or click to select</p>
+                            <input type="file" id="fileInput" multiple accept="image/*" class="hidden">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="uploadDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tags (comma separated)</label>
+                        <input type="text" class="form-control" id="uploadTags" placeholder="traditional, heritage, beautiful">
+                    </div>
+                    
+                    <button class="btn btn--primary" onclick="uploadMedia()">Upload Media</button>
+                </div>
+                
+                <div class="upload-preview" id="uploadPreview">
+                    <!-- Preview of uploaded images -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin" class="page">
+            <div class="container">
+                <h1>Admin Panel</h1>
+                
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="users">Users</button>
+                    <button class="tab-btn" data-tab="content">Content</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                </div>
+                
+                <div class="admin-content">
+                    <div id="usersTab" class="admin-tab active">
+                        <h2>User Management</h2>
+                        <div class="users-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="contentTab" class="admin-tab">
+                        <h2>Content Management</h2>
+                        <div class="content-grid" id="contentGrid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div id="analyticsTab" class="admin-tab">
+                        <h2>Analytics</h2>
+                        <div class="analytics-cards">
+                            <div class="stat-card">
+                                <h3>Total Users</h3>
+                                <p class="stat-number" id="totalUsers">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Committees</h3>
+                                <p class="stat-number" id="totalCommittees">0</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Likes</h3>
+                                <p class="stat-number" id="totalLikes">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Login</h2>
+                <button class="modal-close" onclick="hideAuthModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="authForm">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="authEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="authPassword" required>
+                    </div>
+                    <div id="nameField" class="form-group hidden">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="authName">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        <span id="authSubmitText">Login</span>
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+                
+                <button class="btn btn--outline btn--full-width" onclick="googleAuth()">
+                    Continue with Google
+                </button>
+                
+                <div class="auth-toggle">
+                    <span id="authToggleText">Don't have an account?</span>
+                    <button id="authToggleBtn" onclick="toggleAuthMode()">Sign up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Lightbox -->
+    <div id="lightbox" class="modal hidden">
+        <div class="lightbox-content">
+            <button class="modal-close" onclick="closeLightbox()">×</button>
+            <img id="lightboxImage" alt="Gallery Image">
+            <div class="lightbox-nav">
+                <button class="lightbox-nav-btn" onclick="prevImage()">‹</button>
+                <button class="lightbox-nav-btn" onclick="nextImage()">›</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Agomony Pvt. Ltd.</h3>
+                    <p>Preserving and showcasing the rich heritage of Durga Puja celebrations in Kolkata.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="navigateTo('landing')">Home</a></li>
+                        <li><a href="#" onclick="navigateTo('profile')">Profile</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank">Facebook</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="#" target="_blank">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Agomony Pvt. Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
